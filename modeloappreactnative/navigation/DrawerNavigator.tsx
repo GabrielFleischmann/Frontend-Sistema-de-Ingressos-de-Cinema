@@ -15,6 +15,10 @@ import EditSalaScreen from './screens/EditSalaScreen';
 import GenerosScreen, { Genero } from './screens/GenerosScreen';
 import CreateGeneroScreen from './screens/CreateGeneroScreen';
 import EditGeneroScreen from './screens/EditGeneroScreen';
+//Filmes
+import FilmesScreen, { Filme } from './screens/FilmesScreen';
+import CreateFilmeScreen from './screens/CreateFilmeScreen';
+import EditFilmeScreen from './screens/EditFilmeScreen';
 
 
 export type DrawerParamList = {
@@ -28,6 +32,9 @@ export type DrawerParamList = {
   Generos: undefined;
   CreateGenero: undefined; 
   EditGenero: { genero: Genero };
+  Filmes: undefined;
+  CreateFilme: undefined; 
+  EditFilme: { filme: Filme };
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -106,6 +113,24 @@ const DrawerNavigator = () => {
         name="EditGenero"
         component={EditGeneroScreen}
         options={{ drawerItemStyle: { display: 'none' }, title: 'Editar Gênero' }}
+      />
+      <Drawer.Screen
+        name="Filmes"
+        component={FilmesScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="film-outline" size={size} color={color} />,
+          title: 'Filmes',
+        }}
+      />
+      <Drawer.Screen
+        name="CreateFilme"
+        component={CreateFilmeScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Criar Filme' }}
+      />
+      <Drawer.Screen
+        name="EditFilme"
+        component={EditFilmeScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Editar Filme' }}
       />
     </Drawer.Navigator>  
   );
