@@ -4,7 +4,6 @@ import { useFocusEffect } from 'expo-router';
 import React, { useCallback, useState } from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { DrawerParamList } from '../DrawerNavigator';
-import { Cinema } from './CinemasScreen';
 
 type Props = DrawerScreenProps<DrawerParamList, 'Salas'>;
 
