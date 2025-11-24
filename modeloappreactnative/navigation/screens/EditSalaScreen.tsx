@@ -11,7 +11,7 @@ const EditSalaScreen = ({ route, navigation }: Props) => {
   const [lotacao_maxima, setLotacaoMaxima] = useState(String(sala.lotacao_maxima));
   const [assentos_normais, setAssentosNormais] = useState(String(sala.assentos_normais));
   const [assentos_acessiveis, setAssentosAcessiveis] = useState(String(sala.assentos_acessiveis)); 
-  const [cinema, setCinema] = useState(String(sala.cinema.id)); 
+  const [cinema, setCinema] = useState(String(sala.cinema)); 
   const [saving, setSaving] = useState(false);
 
   const [cinemas, setCinemas] = useState<any[]>([]);
@@ -21,7 +21,7 @@ const EditSalaScreen = ({ route, navigation }: Props) => {
     setLotacaoMaxima(String(sala.lotacao_maxima));
     setAssentosNormais(String(sala.assentos_normais));
     setAssentosAcessiveis(String(sala.assentos_acessiveis));
-    setCinema(String(sala.cinema.id));
+    setCinema(String(sala.cinema));
   }, [sala]);  
 
   useEffect(() => {

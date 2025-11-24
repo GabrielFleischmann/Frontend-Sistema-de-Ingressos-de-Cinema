@@ -3,12 +3,18 @@ import { createDrawerNavigator } from '@react-navigation/drawer';
 import React from 'react';
 import CustomDrawerContent from '../components/CustomDrawerContent';
 import HomeScreen from './screens/HomeScreen';
+//Cinemas
 import CinemasScreen, { Cinema } from './screens/CinemasScreen';
 import CreateCinemaScreen from './screens/CreateCinemaScreen';
 import EditCinemaScreen from './screens/EditCinemaScreen';
+//Salas
 import SalasScreen, { Sala } from './screens/SalasScreen';
 import CreateSalaScreen from './screens/CreateSalaScreen';
 import EditSalaScreen from './screens/EditSalaScreen';
+//Generos
+import GenerosScreen, { Genero } from './screens/GenerosScreen';
+import CreateGeneroScreen from './screens/CreateGeneroScreen';
+import EditGeneroScreen from './screens/EditGeneroScreen';
 
 
 export type DrawerParamList = {
@@ -19,6 +25,9 @@ export type DrawerParamList = {
   Salas: undefined;
   CreateSala: undefined; 
   EditSala: { sala: Sala };
+  Generos: undefined;
+  CreateGenero: undefined; 
+  EditGenero: { genero: Genero };
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -48,7 +57,7 @@ const DrawerNavigator = () => {
         name="Cinemas"
         component={CinemasScreen}
         options={{
-          drawerIcon: ({ color, size }) => <Ionicons name="settings-outline" size={size} color={color} />,
+          drawerIcon: ({ color, size }) => <Ionicons name="business-outline" size={size} color={color} />,
           title: 'Cinemas',
         }}
       />
@@ -66,7 +75,7 @@ const DrawerNavigator = () => {
         name="Salas"
         component={SalasScreen}
         options={{
-          drawerIcon: ({ color, size }) => <Ionicons name="settings-outline" size={size} color={color} />,
+          drawerIcon: ({ color, size }) => <Ionicons name="grid" size={size} color={color} />,
           title: 'Salas',
         }}
       />
@@ -79,6 +88,24 @@ const DrawerNavigator = () => {
         name="EditSala"
         component={EditSalaScreen}
         options={{ drawerItemStyle: { display: 'none' }, title: 'Editar Sala' }}
+      />
+      <Drawer.Screen
+        name="Generos"
+        component={GenerosScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="albums" size={size} color={color} />,
+          title: 'Generos',
+        }}
+      />
+      <Drawer.Screen
+        name="CreateGenero"
+        component={CreateGeneroScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Criar Gênero' }}
+      />
+      <Drawer.Screen
+        name="EditGenero"
+        component={EditGeneroScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Editar Gênero' }}
       />
     </Drawer.Navigator>  
   );
