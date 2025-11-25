@@ -43,9 +43,9 @@ const FilmesScreen = ({ navigation }: Props) => {
 
   const renderItem = ({ item }: { item: Filme }) => (
     <View style={styles.card}>
-      <Text style={styles.title}>{item.titulo}</Text>
+      <Text style={styles.titulo}>{item.titulo}</Text>
       <Text style={styles.sinopse}>{item.sinopse}</Text>
-      <Text style={styles.duracao}>Druação: {item.duracao}</Text>
+      <Text style={styles.duracao}>Duração: {item.duracao}</Text>
       <Text style={styles.genero}>Gênero: {item.genero}</Text>
       <TouchableOpacity
         style={styles.editButton}
