@@ -66,7 +66,7 @@ const EditSessaoScreen = ({ route, navigation }: Props) => {
       {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ horario_de_inicio, tipo_de_exibicao, sala, filme }),
+        body: JSON.stringify({ horario_de_inicio, tipo_de_exibicao, sala: parseInt(sala), filme: parseInt(filme) }),
       }
     );
     navigation.navigate('Sessoes');        
