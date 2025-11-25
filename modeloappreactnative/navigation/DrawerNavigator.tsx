@@ -23,6 +23,10 @@ import EditFilmeScreen from './screens/EditFilmeScreen';
 import SessoesScreen, { Sessao } from './screens/SessoesScreen';
 import CreateSessaoScreen from './screens/CreateSessaoScreen';
 import EditSessaoScreen from './screens/EditSessaoScreen';
+//Clientes
+import ClientesScreen, { Cliente } from './screens/ClientesScreen';
+import CreateClienteScreen from './screens/CreateClienteScreen';
+import EditClienteScreen from './screens/EditClienteScreen';
 
 
 export type DrawerParamList = {
@@ -42,123 +46,123 @@ export type DrawerParamList = {
   Sessoes: undefined;
   CreateSessao: undefined; 
   EditSessao: { sessao: Sessao };
+  Clientes: undefined;
+  CreateCliente: undefined; 
+  EditCliente: { cliente: Cliente };
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
 
-const DrawerNavigator = () => {
-  return (
-    <Drawer.Navigator
-      initialRouteName="Home"
-      drawerContent={(props) => <CustomDrawerContent {...props} />}
-      screenOptions={{
-        drawerActiveTintColor: '#4B7BE5',
-        drawerLabelStyle: { marginLeft: 0, fontSize: 16 },
-        drawerStyle: { backgroundColor: '#fff', width: 250 },
-        headerStyle: { backgroundColor: '#4B7BE5' },
-        headerTintColor: '#fff',
-      }}
-    >
-      <Drawer.Screen
-        name="Home"
-        component={HomeScreen}
-        options={{
-          drawerIcon: ({ color, size }) => <Ionicons name="home-outline" size={size} color={color}  />,
-          title: 'Início',
-        }}
-      />
-      <Drawer.Screen
-        name="Cinemas"
-        component={CinemasScreen}
-        options={{
-          drawerIcon: ({ color, size }) => <Ionicons name="business-outline" size={size} color={color} />,
-          title: 'Cinemas',
-        }}
-      />
-      <Drawer.Screen
-        name="CreateCinema"
-        component={CreateCinemaScreen}
-        options={{ drawerItemStyle: { display: 'none' }, title: 'Criar Cinema' }}
-      />
-      <Drawer.Screen
-        name="EditCinema"
-        component={EditCinemaScreen}
-        options={{ drawerItemStyle: { display: 'none' }, title: 'Editar Cinema' }}
-      />
-      <Drawer.Screen
-        name="Salas"
-        component={SalasScreen}
-        options={{
-          drawerIcon: ({ color, size }) => <Ionicons name="grid" size={size} color={color} />,
-          title: 'Salas',
-        }}
-      />
-      <Drawer.Screen
-        name="CreateSala"
-        component={CreateSalaScreen}
-        options={{ drawerItemStyle: { display: 'none' }, title: 'Criar Sala' }}
-      />
-      <Drawer.Screen
-        name="EditSala"
-        component={EditSalaScreen}
-        options={{ drawerItemStyle: { display: 'none' }, title: 'Editar Sala' }}
-      />
-      <Drawer.Screen
-        name="Generos"
-        component={GenerosScreen}
-        options={{
-          drawerIcon: ({ color, size }) => <Ionicons name="albums" size={size} color={color} />,
-          title: 'Generos',
-        }}
-      />
-      <Drawer.Screen
-        name="CreateGenero"
-        component={CreateGeneroScreen}
-        options={{ drawerItemStyle: { display: 'none' }, title: 'Criar Gênero' }}
-      />
-      <Drawer.Screen
-        name="EditGenero"
-        component={EditGeneroScreen}
-        options={{ drawerItemStyle: { display: 'none' }, title: 'Editar Gênero' }}
-      />
-      <Drawer.Screen
-        name="Filmes"
-        component={FilmesScreen}
-        options={{
-          drawerIcon: ({ color, size }) => <Ionicons name="film-outline" size={size} color={color} />,
-          title: 'Filmes',
-        }}
-      />
-      <Drawer.Screen
-        name="CreateFilme"
-        component={CreateFilmeScreen}
-        options={{ drawerItemStyle: { display: 'none' }, title: 'Criar Filme' }}
-      />
-      <Drawer.Screen
-        name="EditFilme"
-        component={EditFilmeScreen}
-        options={{ drawerItemStyle: { display: 'none' }, title: 'Editar Filme' }}
-      />
-      <Drawer.Screen
-        name="Sessoes"
-        component={SessoesScreen}
-        options={{
-          drawerIcon: ({ color, size }) => <Ionicons name="film-outline" size={size} color={color} />,
-          title: 'Sessoes',
-        }}
-      />
-      <Drawer.Screen
-        name="CreateSessao"
-        component={CreateSessaoScreen}
-        options={{ drawerItemStyle: { display: 'none' }, title: 'Criar Sessao' }}
-      />
-      <Drawer.Screen
-        name="EditSessao"
-        component={EditSessaoScreen}
-        options={{ drawerItemStyle: { display: 'none' }, title: 'Editar SessaoN' }}
-      />
-    </Drawer.Navigator>  
-  );
-};
+const DrawerNavigator = () => (
+  <Drawer.Navigator
+    initialRouteName="Home"
+    drawerContent={(props) => <CustomDrawerContent {...props} />}
+    screenOptions={{
+      drawerActiveTintColor: '#4B7BE5',
+      drawerLabelStyle: { marginLeft: 0, fontSize: 16 },
+      drawerStyle: { backgroundColor: '#fff', width: 250 },
+      headerStyle: { backgroundColor: '#4B7BE5' },
+      headerTintColor: '#fff',
+    }}
+  >
+    <Drawer.Screen
+      name="Home"
+      component={HomeScreen}
+      options={{
+        drawerIcon: ({ color, size }) => <Ionicons name="home-outline" size={size} color={color} />,
+        title: 'Início',
+      }} />
+    <Drawer.Screen
+      name="Cinemas"
+      component={CinemasScreen}
+      options={{
+        drawerIcon: ({ color, size }) => <Ionicons name="business-outline" size={size} color={color} />,
+        title: 'Cinemas',
+      }} />
+    <Drawer.Screen
+      name="CreateCinema"
+      component={CreateCinemaScreen}
+      options={{ drawerItemStyle: { display: 'none' }, title: 'Criar Cinema' }} />
+    <Drawer.Screen
+      name="EditCinema"
+      component={EditCinemaScreen}
+      options={{ drawerItemStyle: { display: 'none' }, title: 'Editar Cinema' }} />
+    <Drawer.Screen
+      name="Salas"
+      component={SalasScreen}
+      options={{
+        drawerIcon: ({ color, size }) => <Ionicons name="grid" size={size} color={color} />,
+        title: 'Salas',
+      }} />
+    <Drawer.Screen
+      name="CreateSala"
+      component={CreateSalaScreen}
+      options={{ drawerItemStyle: { display: 'none' }, title: 'Criar Sala' }} />
+    <Drawer.Screen
+      name="EditSala"
+      component={EditSalaScreen}
+      options={{ drawerItemStyle: { display: 'none' }, title: 'Editar Sala' }} />
+    <Drawer.Screen
+      name="Generos"
+      component={GenerosScreen}
+      options={{
+        drawerIcon: ({ color, size }) => <Ionicons name="albums" size={size} color={color} />,
+        title: 'Gêneros',
+      }} />
+    <Drawer.Screen
+      name="CreateGenero"
+      component={CreateGeneroScreen}
+      options={{ drawerItemStyle: { display: 'none' }, title: 'Criar Gênero' }} />
+    <Drawer.Screen
+      name="EditGenero"
+      component={EditGeneroScreen}
+      options={{ drawerItemStyle: { display: 'none' }, title: 'Editar Gênero' }} />
+    <Drawer.Screen
+      name="Filmes"
+      component={FilmesScreen}
+      options={{
+        drawerIcon: ({ color, size }) => <Ionicons name="film-outline" size={size} color={color} />,
+        title: 'Filmes',
+      }} />
+    <Drawer.Screen
+      name="CreateFilme"
+      component={CreateFilmeScreen}
+      options={{ drawerItemStyle: { display: 'none' }, title: 'Criar Filme' }} />
+    <Drawer.Screen
+      name="EditFilme"
+      component={EditFilmeScreen}
+      options={{ drawerItemStyle: { display: 'none' }, title: 'Editar Filme' }} />
+    <Drawer.Screen
+      name="Sessoes"
+      component={SessoesScreen}
+      options={{
+        drawerIcon: ({ color, size }) => <Ionicons name="bookmarks" size={size} color={color} />,
+        title: 'Sessões',
+      }} />
+    <Drawer.Screen
+      name="CreateSessao"
+      component={CreateSessaoScreen}
+      options={{ drawerItemStyle: { display: 'none' }, title: 'Criar Sessao' }} />
+    <Drawer.Screen
+      name="EditSessao"
+      component={EditSessaoScreen}
+      options={{ drawerItemStyle: { display: 'none' }, title: 'Editar SessaoN' }} />
+    <Drawer.Screen
+      name="Clientes"
+      component={ClientesScreen}
+      options={{
+        drawerIcon: ({ color, size }) => <Ionicons name="person" size={size} color={color} />,
+        title: 'Clientes',
+      }} />
+    <Drawer.Screen
+      name="CreateCliente"
+      component={CreateClienteScreen}
+      options={{ drawerItemStyle: { display: 'none' }, title: 'Criar Sessao' }} />
+    <Drawer.Screen
+      name="EditCliente"
+      component={EditClienteScreen}
+      options={{ drawerItemStyle: { display: 'none' }, title: 'Editar SessaoN' }} />
+  </Drawer.Navigator>
+);
 
 export default DrawerNavigator;
