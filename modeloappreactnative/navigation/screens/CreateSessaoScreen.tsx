@@ -25,8 +25,6 @@ const CreateSessaoScreen = ({ navigation }: Props) => {
     useCallback(() => {
       setHorarioDeInicio('');
       setTipoDeExibicao('');
-      setSala('');
-      setFilme('');
     }, [])
   );
 
@@ -36,6 +34,9 @@ const CreateSessaoScreen = ({ navigation }: Props) => {
           const res = await fetch('http://localhost:8000/salas/');
           const data = await res.json();
           setSalas(data);
+          if (data.length > 0) {
+            setSala(String(data[0].id));
+          }
         } catch (err) {
           console.log("Erro ao buscar salas:", err);
         } finally {
@@ -52,6 +53,9 @@ const CreateSessaoScreen = ({ navigation }: Props) => {
           const res = await fetch('http://localhost:8000/filmes/');
           const data = await res.json();
           setFilmes(data);
+          if (data.length > 0) {
+            setFilme(String(data[0].id));
+          }
         } catch (err) {
           console.log("Erro ao buscar filmes:", err);
         } finally {
@@ -68,7 +72,7 @@ const CreateSessaoScreen = ({ navigation }: Props) => {
     const res = await fetch('http://localhost:8000/sessoes/', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ horario_de_inicio, tipo_de_exibicao, sala, filme }),
+      body: JSON.stringify({ horario_de_inicio, tipo_de_exibicao, sala: parseInt(sala), filme: parseInt(filme) }),
     });
     navigation.navigate('Sessoes');  
     setSaving(false);

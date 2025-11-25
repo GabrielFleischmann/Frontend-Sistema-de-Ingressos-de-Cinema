@@ -47,7 +47,12 @@ const EditSalaScreen = ({ route, navigation }: Props) => {
       {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ lotacao_maxima, assentos_normais, assentos_acessiveis, cinema }),
+        body: JSON.stringify({ 
+          lotacao_maxima: parseInt(lotacao_maxima),
+          assentos_normais: parseInt(assentos_normais),
+          assentos_acessiveis: parseInt(assentos_acessiveis),
+          cinema: parseInt(cinema)
+        }),
       }
     );
     navigation.navigate('Salas');        

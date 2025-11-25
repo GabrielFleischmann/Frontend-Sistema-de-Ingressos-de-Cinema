@@ -23,7 +23,6 @@ const CreateSalaScreen = ({ navigation }: Props) => {
       setLotacaoMaxima('');
       setAssentosNormais('');
       setAssentosAcessiveis('');
-      setCinema('');
     }, [])
   );
 
@@ -33,6 +32,9 @@ const CreateSalaScreen = ({ navigation }: Props) => {
           const res = await fetch('http://localhost:8000/cinemas/');
           const data = await res.json();
           setCinemas(data);
+          if (data.length > 0) {
+            setCinema(String(data[0].id));
+          }
         } catch (err) {
           console.log("Erro ao buscar cinemas:", err);
         } finally {
@@ -49,7 +51,12 @@ const CreateSalaScreen = ({ navigation }: Props) => {
     const res = await fetch('http://localhost:8000/salas/', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ lotacao_maxima, assentos_normais, assentos_acessiveis, cinema }),
+      body: JSON.stringify({ 
+        lotacao_maxima: parseInt(lotacao_maxima),
+        assentos_normais: parseInt(assentos_normais),
+        assentos_acessiveis: parseInt(assentos_acessiveis),
+        cinema: parseInt(cinema)
+      }),
     });
     navigation.navigate('Salas');  
     setSaving(false);

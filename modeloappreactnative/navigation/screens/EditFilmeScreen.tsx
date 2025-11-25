@@ -1,8 +1,9 @@
 import { DrawerScreenProps } from '@react-navigation/drawer';
 import React, { useEffect, useState } from 'react';
 import { Picker } from '@react-native-picker/picker';
-import { ActivityIndicator, Button, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Button, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { DrawerParamList } from '../DrawerNavigator';
+import { Ionicons } from '@expo/vector-icons';
 
 type Props = DrawerScreenProps<DrawerParamList, 'EditFilme'>;
 
@@ -11,7 +12,7 @@ const EditFilmeScreen = ({ route, navigation }: Props) => {
   const [titulo, setTitulo] = useState(filme.titulo);
   const [sinopse, setSinopse] = useState(filme.sinopse);
   const [duracao, setDuracao] = useState(filme.duracao); 
-  const [genero, setGenero] = useState(String(filme.genero)); 
+  const [generos_selecionados, setGenerosSelecionados] = useState<number[]>([]); 
   const [saving, setSaving] = useState(false);
 
   const [generos, setGeneros] = useState<any[]>([]);
@@ -21,7 +22,6 @@ const EditFilmeScreen = ({ route, navigation }: Props) => {
     setTitulo(filme.titulo);
     setSinopse(filme.sinopse);
     setDuracao(filme.duracao);
-    setGenero(String(filme.genero));
   }, [filme]);  
 
   useEffect(() => {
@@ -40,6 +40,12 @@ const EditFilmeScreen = ({ route, navigation }: Props) => {
         fetchGeneros();
     }, []);
 
+  const toggleGenero = (id: number) => {
+      setGenerosSelecionados(prev => 
+        prev.includes(id) ? prev.filter(g => g !== id) : [...prev, id]
+      );
+    };
+
   const handleSave = async () => {
     setSaving(true);
     const res = await fetch(
@@ -47,7 +53,7 @@ const EditFilmeScreen = ({ route, navigation }: Props) => {
       {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ titulo, sinopse, duracao, genero }),
+        body: JSON.stringify({ titulo, sinopse, duracao, genero: generos_selecionados }),
       }
     );
     navigation.navigate('Filmes');        
@@ -76,15 +82,26 @@ const EditFilmeScreen = ({ route, navigation }: Props) => {
         style={styles.input}
       />
       <Text style={styles.label}>Gênero</Text>
-      <Picker
-        selectedValue={genero}
-        onValueChange={setGenero}
-        style={styles.input}
-        >
-        {generos.map(genero => (
-            <Picker.Item key={genero.id} label={genero.nome} value={String(genero.id)} />
-        ))}
-      </Picker>
+      <ScrollView style={styles.generosContainer}>
+        {loadingGeneros ? (
+          <ActivityIndicator size='large' color='#4B7BE5' />
+        ) : (
+          generos.map(gen => (
+            <TouchableOpacity 
+              key={gen.id}
+              style={styles.checkboxRow}
+              onPress={() => toggleGenero(gen.id)}
+            >
+              <Ionicons 
+                name={generos_selecionados.includes(gen.id) ? 'checkbox' : 'checkbox-outline'} 
+                size={24} 
+                color={generos_selecionados.includes(gen.id) ? '#4B7BE5' : '#ccc'} 
+              />
+              <Text style={styles.checkboxLabel}>{gen.nome}</Text>
+            </TouchableOpacity>
+          ))
+        )}
+      </ScrollView>
       {saving ? (
         <ActivityIndicator size="large" color="#4B7BE5" />
       ) : (
@@ -110,6 +127,25 @@ const styles = StyleSheet.create({
     borderColor: '#ccc',
     borderRadius: 8,
     padding: 10,
+  },
+  generosContainer: {
+    borderWidth: 1,
+    borderColor: '#ccc',
+    borderRadius: 8,
+    padding: 8,
+    height: 150,
+    marginBottom: 12,
+  },
+  checkboxRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 8,
+    paddingHorizontal: 8,
+  },
+  checkboxLabel: {
+    marginLeft: 12,
+    fontSize: 16,
+    color: '#333',
   },
 });
 
