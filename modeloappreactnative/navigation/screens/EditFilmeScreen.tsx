@@ -1,6 +1,5 @@
 import { DrawerScreenProps } from '@react-navigation/drawer';
 import React, { useEffect, useState } from 'react';
-import { Picker } from '@react-native-picker/picker';
 import { ActivityIndicator, Button, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { DrawerParamList } from '../DrawerNavigator';
 import { Ionicons } from '@expo/vector-icons';

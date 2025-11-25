@@ -120,7 +120,7 @@ const EditSessaoScreen = ({ route, navigation }: Props) => {
       ) : (
         <Button title="Salvar" onPress={handleSave} color="#4B7BE5" />
       )}
-      <Button title="Voltar" onPress={() => navigation.navigate('Salas')} />
+      <Button title="Voltar" onPress={() => navigation.navigate('Sessoes')} />
     </View>
   );
 };
