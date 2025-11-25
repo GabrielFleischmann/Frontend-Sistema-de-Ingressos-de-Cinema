@@ -27,7 +27,10 @@ import EditSessaoScreen from './screens/EditSessaoScreen';
 import ClientesScreen, { Cliente } from './screens/ClientesScreen';
 import CreateClienteScreen from './screens/CreateClienteScreen';
 import EditClienteScreen from './screens/EditClienteScreen';
-
+//Avaliações
+import AvaliacoesScreen, { Avaliacao } from './screens/AvaliacoesScreen';
+import CreateAvaliacaoScreen from './screens/CreateAvaliacaoScreen';
+import EditAvaliacaoScreen from './screens/EditAvaliacaoScreen';
 
 export type DrawerParamList = {
   Home: undefined;
@@ -49,6 +52,9 @@ export type DrawerParamList = {
   Clientes: undefined;
   CreateCliente: undefined; 
   EditCliente: { cliente: Cliente };
+  Avaliacoes: undefined;
+  CreateAvaliacao: undefined; 
+  EditAvaliacao: { avaliacao: Avaliacao };
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -162,6 +168,21 @@ const DrawerNavigator = () => (
       name="EditCliente"
       component={EditClienteScreen}
       options={{ drawerItemStyle: { display: 'none' }, title: 'Editar SessaoN' }} />
+    <Drawer.Screen
+      name="Avaliacoes"
+      component={AvaliacoesScreen}
+      options={{
+        drawerIcon: ({ color, size }) => <Ionicons name="newspaper-outline" size={size} color={color} />,
+        title: 'Avaliações',
+      }} />
+    <Drawer.Screen
+      name="CreateAvaliacao"
+      component={CreateAvaliacaoScreen}
+      options={{ drawerItemStyle: { display: 'none' }, title: 'Criar Avaliacao' }} />
+    <Drawer.Screen
+      name="EditAvaliacao"
+      component={EditAvaliacaoScreen}
+      options={{ drawerItemStyle: { display: 'none' }, title: 'Editar Avaliacao' }} />
   </Drawer.Navigator>
 );
 
