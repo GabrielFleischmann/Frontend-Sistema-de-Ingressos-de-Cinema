@@ -31,6 +31,10 @@ import EditClienteScreen from './screens/EditClienteScreen';
 import AvaliacoesScreen, { Avaliacao } from './screens/AvaliacoesScreen';
 import CreateAvaliacaoScreen from './screens/CreateAvaliacaoScreen';
 import EditAvaliacaoScreen from './screens/EditAvaliacaoScreen';
+//Pagamentos
+import PagamentosScreen, { Pagamento } from './screens/PagamentosScreen';
+import CreatePagamentoScreen from './screens/CreatePagamentoScreen';
+import EditPagamentoScreen from './screens/EditPagamentoScreen';
 
 export type DrawerParamList = {
   Home: undefined;
@@ -55,6 +59,9 @@ export type DrawerParamList = {
   Avaliacoes: undefined;
   CreateAvaliacao: undefined; 
   EditAvaliacao: { avaliacao: Avaliacao };
+  Pagamentos: undefined;
+  CreatePagamento: undefined; 
+  EditPagamento: { pagamento: Pagamento };
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -183,6 +190,21 @@ const DrawerNavigator = () => (
       name="EditAvaliacao"
       component={EditAvaliacaoScreen}
       options={{ drawerItemStyle: { display: 'none' }, title: 'Editar Avaliacao' }} />
+  <Drawer.Screen
+      name="Pagamentos"
+      component={PagamentosScreen}
+      options={{
+        drawerIcon: ({ color, size }) => <Ionicons name="card" size={size} color={color} />,
+        title: 'Pagamentos',
+      }} />
+    <Drawer.Screen
+      name="CreatePagamento"
+      component={CreatePagamentoScreen}
+      options={{ drawerItemStyle: { display: 'none' }, title: 'Criar Pagamento' }} />
+    <Drawer.Screen
+      name="EditPagamento"
+      component={EditPagamentoScreen}
+      options={{ drawerItemStyle: { display: 'none' }, title: 'Editar Pagamento' }} />
   </Drawer.Navigator>
 );
 
