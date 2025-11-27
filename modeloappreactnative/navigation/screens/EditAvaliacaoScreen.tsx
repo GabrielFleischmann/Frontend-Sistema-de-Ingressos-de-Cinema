@@ -23,6 +23,8 @@ const EditAvaliacaoScreen = ({ route, navigation }: Props) => {
   useEffect(() => {
     setNota(String(avaliacao.nota));
     setDescricao(avaliacao.descricao);
+    setFilme(String(avaliacao.filme));
+    setCliente(String(avaliacao.cliente));
   }, [avaliacao]);  
 
   useEffect(() => {

@@ -35,6 +35,10 @@ import EditAvaliacaoScreen from './screens/EditAvaliacaoScreen';
 import PagamentosScreen, { Pagamento } from './screens/PagamentosScreen';
 import CreatePagamentoScreen from './screens/CreatePagamentoScreen';
 import EditPagamentoScreen from './screens/EditPagamentoScreen';
+//Ingressos
+import IngressosScreen, { Ingresso } from './screens/IngressosScreen';
+import CreateIngressoScreen from './screens/CreateIngressoScreen';
+import EditIngressoScreen from './screens/EditIngressoScreen';
 
 export type DrawerParamList = {
   Home: undefined;
@@ -62,6 +66,9 @@ export type DrawerParamList = {
   Pagamentos: undefined;
   CreatePagamento: undefined; 
   EditPagamento: { pagamento: Pagamento };
+  Ingressos: undefined;
+  CreateIngresso: undefined; 
+  EditIngresso: { ingresso: Ingresso };
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -205,6 +212,21 @@ const DrawerNavigator = () => (
       name="EditPagamento"
       component={EditPagamentoScreen}
       options={{ drawerItemStyle: { display: 'none' }, title: 'Editar Pagamento' }} />
+    <Drawer.Screen
+      name="Ingressos"
+      component={IngressosScreen}
+      options={{
+        drawerIcon: ({ color, size }) => <Ionicons name="cash-outline" size={size} color={color} />,
+        title: 'Ingressos',
+      }} />
+    <Drawer.Screen
+      name="CreateIngresso"
+      component={CreateIngressoScreen}
+      options={{ drawerItemStyle: { display: 'none' }, title: 'Criar Ingresso' }} />
+    <Drawer.Screen
+      name="EditIngresso"
+      component={EditIngressoScreen}
+      options={{ drawerItemStyle: { display: 'none' }, title: 'Editar Ingresso' }} />
   </Drawer.Navigator>
 );
 
